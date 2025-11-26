@@ -1,4 +1,4 @@
-import Header from "@/components/header";
+import Header from "@/components/home/header";
 import Grid from "@/components/home/grid_card";
 import HeaderCard from "@/components/home/header_card";
 import IconBox from "@/components/home/icon_box";
