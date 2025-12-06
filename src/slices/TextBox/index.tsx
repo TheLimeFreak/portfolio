@@ -19,7 +19,7 @@ const TextBox: FC<TextBoxProps> = ({ slice }) => {
       data-slice-variation={slice.variation}
     >
       <div className="mb-16 min-h-fit">
-        <Title2>{slice.primary.title}</Title2>
+        <Title2>{"" + slice.primary.title}</Title2>
         <PrismicRichText field={slice.primary.content} />
       </div>
     </Bounded>
