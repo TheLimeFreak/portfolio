@@ -1,15 +1,10 @@
-export default function Title2({ children, icon }: { children: string, icon: React.ReactNode }) {
-    return (
-        <div className="mb-6">
-            <div className="flex gap-4 mb-4">
-                <div className="absolute items-center p-3 bg-linear-to-br from-blue-600/50 to-gray-600/20 rounded-xl border border-blue-500/20">
-                    { icon }
-                </div>
-                <h2 className="px-12 text-center m-auto font-bold text-3xl lg:text-4xl bg-linear-to-tr from-white to-blue-500 bg-clip-text text-transparent">
-                    { children }
-                </h2>
-            </div>
-            <div className="h-px bg-linear-to-r from-transparent via-blue-500/80 to-transparent"></div>
-        </div>
-    );
+export default function Title2({ children }: { children: string }) {
+  return (
+    <div className="mb-6">
+      <h2 className="from-foreground to-primary m-auto mb-4 bg-linear-to-tr bg-clip-text px-12 text-center text-3xl font-bold text-transparent lg:text-4xl">
+        {children}
+      </h2>
+      <div className="via-secondary/80 h-0.5 bg-linear-to-r from-transparent to-transparent"></div>
+    </div>
+  );
 }
