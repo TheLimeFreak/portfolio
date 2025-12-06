@@ -1,0 +1,25 @@
+[
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "default",
+		"primary": {
+			"title": {
+				"__TYPE__": "FieldContent",
+				"value": "fruit",
+				"type": "Text"
+			},
+			"content": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Qui deserunt Lorem voluptate deserunt ut qui commodo exercitation deserunt. Consequat elit excepteur esse ad veniam aliquip culpa duis."
+						}
+					}
+				]
+			}
+		},
+		"items": []
+	}
+]
