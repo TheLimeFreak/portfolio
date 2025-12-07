@@ -4,9 +4,9 @@ import Link from "next/link";
 import { BsPersonFill } from "react-icons/bs";
 
 const items = [
-  { label: "Om", href: "#about-section" },
-  { label: "Ferdigheter og Verktøy", href: "#skills-section" },
-  { label: "Kontakt", href: "#contact-section" },
+  { label: "Om", href: "" },
+  { label: "Ferdigheter og Verktøy", href: "" },
+  { label: "Kontakt", href: "" },
 ];
 
 export default function NavBar() {

@@ -80,7 +80,7 @@ export default async function Home() {
     <>
       <SliceZone slices={page.data.slices} components={components}></SliceZone>
 
-      <Section id="skills-section" title="Ferdigheter og Verktøy">
+      <Section title="Ferdigheter og Verktøy">
         {skills.map((category) => (
           <div key={category.title}>
             <UnderTitle>{category.title}</UnderTitle>
@@ -97,7 +97,7 @@ export default async function Home() {
         ))}
       </Section>
 
-      <Section id="contact-section" title="Kontakt Meg">
+      <Section title="Kontakt Meg">
         <p>
           Du kan nå meg på e-post:{" "}
           <a href="mailto: thomas_birk98@hotmail.com">

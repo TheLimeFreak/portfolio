@@ -1,10 +1,12 @@
 "use client";
 
-import { FC, useEffect, useRef } from "react";
+import { FC, useRef } from "react";
 import { Content, KeyTextField } from "@prismicio/client";
 import { SliceComponentProps } from "@prismicio/react";
 import gsap from "gsap";
 import Bounded from "@/components/Bounded";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 
 /**
  * Props for `Hero`.
@@ -15,10 +17,9 @@ export type HeroProps = SliceComponentProps<Content.HeroSlice>;
  * Component for "Hero" Slices.
  */
 const Hero: FC<HeroProps> = ({ slice }) => {
-  const component = useRef(null);
-
-  useEffect(() => {
-    let ctx = gsap.context(() => {
+  const container = useRef(null);
+  useGSAP(
+    () => {
       const tl = gsap.timeline();
 
       tl.fromTo(
@@ -56,10 +57,11 @@ const Hero: FC<HeroProps> = ({ slice }) => {
           ease: "elastic.out(1, 0.3)",
           duration: 1,
         },
+        1,
       );
-    }, component);
-    return () => ctx.revert();
-  }, []);
+    },
+    { scope: container },
+  );
 
   const renderLetters = (name: KeyTextField, key: string) => {
     if (!name) return;
@@ -77,9 +79,9 @@ const Hero: FC<HeroProps> = ({ slice }) => {
     <Bounded
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
-      ref={component}
+      ref={container}
     >
-      <div className="grid min-h-[70vh] grid-cols-1 items-center">
+      <div className="grid min-h-screen grid-cols-1 items-center">
         <div className="col-start-1 md:row-start-1">
           <h1
             className="mb-8 text-[clamp(3rem,20vmin,20rem)] leading-none font-extrabold tracking-tighter"
@@ -87,16 +89,21 @@ const Hero: FC<HeroProps> = ({ slice }) => {
               slice.primary.first_name + " " + slice.primary.last_name
             }
           >
-            <span className="text-foreground block">
+            <span data-speed="clamp(2)" className="text-foreground block">
               {renderLetters(slice.primary.first_name, "cn-firstname")}
             </span>
-            <span className="-mt-[.2em] block text-slate-500">
+            <span
+              data-speed="clamp(1.5)"
+              className="-mt-[.2em] block text-slate-700"
+            >
               {renderLetters(slice.primary.last_name, "cn-lastname")}
             </span>
           </h1>
-          <span className="cn-tagline from-primary via-secondary to-primary block bg-linear-to-tr bg-clip-text text-2xl font-bold tracking-[.2em] text-transparent uppercase opacity-0 md:text-4xl">
-            {slice.primary.tag_line}
-          </span>
+          <div className="cn-taglinediv" data-speed="clamp(0.5)">
+            <span className="cn-tagline from-primary via-secondary to-primary block bg-linear-to-tr bg-clip-text text-2xl font-bold tracking-[.2em] text-transparent uppercase opacity-0 md:text-4xl">
+              {slice.primary.tag_line}
+            </span>
+          </div>
         </div>
       </div>
     </Bounded>
