@@ -1,0 +1,62 @@
+[
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "default",
+		"primary": {
+			"cto_image": {
+				"origin": {
+					"id": "main",
+					"url": "https://images.unsplash.com/photo-1606248897732-2c5ffe759c04",
+					"width": 4000,
+					"height": 4000
+				},
+				"url": "https://images.unsplash.com/photo-1606248897732-2c5ffe759c04",
+				"width": 4000,
+				"height": 4000,
+				"edit": {
+					"zoom": 1,
+					"crop": {
+						"x": 0,
+						"y": 0
+					},
+					"background": "transparent"
+				},
+				"alt": "experiment",
+				"credits": null,
+				"__TYPE__": "ImageContent",
+				"thumbnails": {}
+			},
+			"title": {
+				"__TYPE__": "FieldContent",
+				"value": "sugar",
+				"type": "Text"
+			},
+			"text": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Est velit nostrud enim pariatur nulla non commodo ex tempor et. Culpa excepteur reprehenderit pariatur nisi ea tempor in commodo magna commodo proident. Cillum exercitation ad consequat Lorem sunt dolor Lorem adipisicing cillum velit."
+						}
+					}
+				]
+			},
+			"cto_link": {
+				"key": "c437fbc3-f7c4-4448-8a82-2edc69212db9",
+				"__TYPE__": "LinkContent",
+				"value": {
+					"__TYPE__": "ExternalLink",
+					"url": "https://prismic.io",
+					"text": "respect"
+				}
+			},
+			"cto_lable": {
+				"__TYPE__": "FieldContent",
+				"value": "example",
+				"type": "Text"
+			}
+		},
+		"items": []
+	}
+]
