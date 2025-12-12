@@ -31,17 +31,6 @@
 				"value": "sugar",
 				"type": "Text"
 			},
-			"text": {
-				"__TYPE__": "StructuredTextContent",
-				"value": [
-					{
-						"type": "paragraph",
-						"content": {
-							"text": "Est velit nostrud enim pariatur nulla non commodo ex tempor et. Culpa excepteur reprehenderit pariatur nisi ea tempor in commodo magna commodo proident. Cillum exercitation ad consequat Lorem sunt dolor Lorem adipisicing cillum velit."
-						}
-					}
-				]
-			},
 			"cto_link": {
 				"key": "c437fbc3-f7c4-4448-8a82-2edc69212db9",
 				"__TYPE__": "LinkContent",
@@ -51,10 +40,16 @@
 					"text": "respect"
 				}
 			},
-			"cto_lable": {
-				"__TYPE__": "FieldContent",
-				"value": "example",
-				"type": "Text"
+			"text": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Et incididunt reprehenderit non ad. Aliquip mollit mollit id aliquip esse non eiusmod mollit."
+						}
+					}
+				]
 			}
 		},
 		"items": []

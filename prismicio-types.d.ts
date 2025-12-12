@@ -69,7 +69,73 @@ type ContentRelationshipFieldWithData<
   >;
 }[Exclude<TCustomType[number], string>["id"]];
 
+type AboutPageDocumentDataSlicesSlice = TextBoxSlice;
+
+/**
+ * Content for About Page documents
+ */
+interface AboutPageDocumentData {
+  /**
+   * Slice Zone field in *About Page*
+   *
+   * - **Field Type**: Slice Zone
+   * - **Placeholder**: *None*
+   * - **API ID Path**: about_page.slices[]
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/slices
+   */
+  slices: prismic.SliceZone<AboutPageDocumentDataSlicesSlice>; /**
+   * Meta Title field in *About Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: A title of the page used for social media and search engines
+   * - **API ID Path**: about_page.meta_title
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  meta_title: prismic.KeyTextField;
+
+  /**
+   * Meta Description field in *About Page*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: A brief summary of the page
+   * - **API ID Path**: about_page.meta_description
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  meta_description: prismic.KeyTextField;
+
+  /**
+   * Meta Image field in *About Page*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: about_page.meta_image
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * About Page document from Prismic
+ *
+ * - **API ID**: `about_page`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type AboutPageDocument<Lang extends string = string> =
+  prismic.PrismicDocumentWithoutUID<
+    Simplify<AboutPageDocumentData>,
+    "about_page",
+    Lang
+  >;
+
 type HomepageDocumentDataSlicesSlice =
+  | GridListSlice
   | CallToActionSlice
   | TextBoxSlice
   | HeroSlice;
@@ -150,16 +216,6 @@ export interface SettingsDocumentDataNavItemItem {
    * - **Documentation**: https://prismic.io/docs/fields/link
    */
   link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
-
-  /**
-   * Label field in *Settings → Nav Item*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: settings.nav_item[].label
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  label: prismic.KeyTextField;
 }
 
 /**
@@ -204,17 +260,6 @@ interface SettingsDocumentData {
     prismic.FieldState,
     never
   >;
-
-  /**
-   * CTA Label field in *Settings*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: settings.cta_label
-   * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  cta_label: prismic.KeyTextField;
 
   /**
    * GitHub Link field in *Settings*
@@ -298,7 +343,10 @@ export type SettingsDocument<Lang extends string = string> =
     Lang
   >;
 
-export type AllDocumentTypes = HomepageDocument | SettingsDocument;
+export type AllDocumentTypes =
+  | AboutPageDocument
+  | HomepageDocument
+  | SettingsDocument;
 
 /**
  * Primary content in *CallToAction → Default → Primary*
@@ -349,16 +397,6 @@ export interface CallToActionSliceDefaultPrimary {
     prismic.FieldState,
     never
   >;
-
-  /**
-   * CTO Lable field in *CallToAction → Default → Primary*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: call_to_action.default.primary.cto_lable
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  cto_lable: prismic.KeyTextField;
 }
 
 /**
@@ -389,6 +427,87 @@ type CallToActionSliceVariation = CallToActionSliceDefault;
 export type CallToActionSlice = prismic.SharedSlice<
   "call_to_action",
   CallToActionSliceVariation
+>;
+
+/**
+ * Item in *GridList → Default → Primary → Items*
+ */
+export interface GridListSliceDefaultPrimaryItemsItem {
+  /**
+   * Label field in *GridList → Default → Primary → Items*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: grid_list.default.primary.items[].label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  label: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *GridList → Default → Primary*
+ */
+export interface GridListSliceDefaultPrimary {
+  /**
+   * Title field in *GridList → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: grid_list.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Tile Enabled field in *GridList → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: grid_list.default.primary.tile_enabled
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  tile_enabled: prismic.BooleanField;
+
+  /**
+   * Items field in *GridList → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: grid_list.default.primary.items[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  items: prismic.GroupField<Simplify<GridListSliceDefaultPrimaryItemsItem>>;
+}
+
+/**
+ * Default variation for GridList Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type GridListSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<GridListSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *GridList*
+ */
+type GridListSliceVariation = GridListSliceDefault;
+
+/**
+ * GridList Shared Slice
+ *
+ * - **API ID**: `grid_list`
+ * - **Description**: GridList
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type GridListSlice = prismic.SharedSlice<
+  "grid_list",
+  GridListSliceVariation
 >;
 
 /**
@@ -458,6 +577,27 @@ export type HeroSlice = prismic.SharedSlice<"hero", HeroSliceVariation>;
  */
 export interface TextBoxSliceDefaultPrimary {
   /**
+   * Title field in *TextBox → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: text_box.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Title Enabled field in *TextBox → Default → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: text_box.default.primary.title_enabled
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  title_enabled: prismic.BooleanField;
+
+  /**
    * Content field in *TextBox → Default → Primary*
    *
    * - **Field Type**: Rich Text
@@ -485,6 +625,27 @@ export type TextBoxSliceDefault = prismic.SharedSliceVariation<
  * Primary content in *TextBox → TextBox - With Image → Primary*
  */
 export interface TextBoxSliceTextBoxWithImagePrimary {
+  /**
+   * Title field in *TextBox → TextBox - With Image → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: text_box.textBoxWithImage.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Title Enabled field in *TextBox → TextBox - With Image → Primary*
+   *
+   * - **Field Type**: Boolean
+   * - **Placeholder**: *None*
+   * - **Default Value**: true
+   * - **API ID Path**: text_box.textBoxWithImage.primary.title_enabled
+   * - **Documentation**: https://prismic.io/docs/fields/boolean
+   */
+  title_enabled: prismic.BooleanField;
+
   /**
    * Content field in *TextBox → TextBox - With Image → Primary*
    *
@@ -567,6 +728,9 @@ declare module "@prismicio/client" {
 
   namespace Content {
     export type {
+      AboutPageDocument,
+      AboutPageDocumentData,
+      AboutPageDocumentDataSlicesSlice,
       HomepageDocument,
       HomepageDocumentData,
       HomepageDocumentDataSlicesSlice,
@@ -578,6 +742,11 @@ declare module "@prismicio/client" {
       CallToActionSliceDefaultPrimary,
       CallToActionSliceVariation,
       CallToActionSliceDefault,
+      GridListSlice,
+      GridListSliceDefaultPrimaryItemsItem,
+      GridListSliceDefaultPrimary,
+      GridListSliceVariation,
+      GridListSliceDefault,
       HeroSlice,
       HeroSliceDefaultPrimary,
       HeroSliceVariation,

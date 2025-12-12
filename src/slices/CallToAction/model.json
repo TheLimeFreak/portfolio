@@ -46,13 +46,6 @@
             "allowText": true,
             "repeat": false
           }
-        },
-        "cto_lable": {
-          "type": "Text",
-          "config": {
-            "label": "CTO Lable",
-            "placeholder": ""
-          }
         }
       },
       "items": {}

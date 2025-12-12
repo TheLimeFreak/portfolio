@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 
 export const components = {
   call_to_action: dynamic(() => import("./CallToAction")),
+  grid_list: dynamic(() => import("./GridList")),
   hero: dynamic(() => import("./Hero")),
   text_box: dynamic(() => import("./TextBox")),
 };

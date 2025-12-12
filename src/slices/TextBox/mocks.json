@@ -13,6 +13,15 @@
 						}
 					}
 				]
+			},
+			"title": {
+				"__TYPE__": "FieldContent",
+				"value": "pipe",
+				"type": "Text"
+			},
+			"title_enabled": {
+				"__TYPE__": "BooleanContent",
+				"value": false
 			}
 		},
 		"items": []
@@ -59,6 +68,15 @@
 				"__TYPE__": "FieldContent",
 				"value": "sharp",
 				"type": "Text"
+			},
+			"title": {
+				"__TYPE__": "FieldContent",
+				"value": "led",
+				"type": "Text"
+			},
+			"title_enabled": {
+				"__TYPE__": "BooleanContent",
+				"value": true
 			}
 		},
 		"items": [
