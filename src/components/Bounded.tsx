@@ -5,6 +5,7 @@ type BoundedProps = {
   as?: React.ElementType;
   className?: string;
   children: React.ReactNode;
+  id?: string;
 };
 
 const Bounded = React.forwardRef<HTMLDivElement, BoundedProps>(

@@ -1,0 +1,14 @@
+[
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "default",
+		"primary": {
+			"id_string": {
+				"__TYPE__": "FieldContent",
+				"value": "straight",
+				"type": "Text"
+			}
+		},
+		"items": []
+	}
+]

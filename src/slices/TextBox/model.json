@@ -19,6 +19,15 @@
             "placeholder": ""
           }
         },
+        "title_enabled": {
+          "type": "Boolean",
+          "config": {
+            "label": "Title Enabled",
+            "placeholder_false": "false",
+            "placeholder_true": "true",
+            "default_value": true
+          }
+        },
         "content": {
           "type": "StructuredText",
           "config": {
@@ -26,6 +35,57 @@
             "placeholder": "",
             "allowTargetBlank": true,
             "multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl"
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "textBoxWithImage",
+      "name": "TextBox - With Image",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Default",
+      "imageUrl": "",
+      "primary": {
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "Title",
+            "placeholder": ""
+          }
+        },
+        "title_enabled": {
+          "type": "Boolean",
+          "config": {
+            "label": "Title Enabled",
+            "placeholder_false": "false",
+            "placeholder_true": "true",
+            "default_value": true
+          }
+        },
+        "content": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Content",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl"
+          }
+        },
+        "textimage": {
+          "type": "Image",
+          "config": {
+            "label": "TextImage",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "image_lable": {
+          "type": "Text",
+          "config": {
+            "label": "Image Lable",
+            "placeholder": "image"
           }
         }
       },
