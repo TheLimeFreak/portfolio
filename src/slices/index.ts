@@ -6,5 +6,6 @@ export const components = {
   call_to_action: dynamic(() => import("./CallToAction")),
   grid_list: dynamic(() => import("./GridList")),
   hero: dynamic(() => import("./Hero")),
+  link_tag: dynamic(() => import("./LinkTag")),
   text_box: dynamic(() => import("./TextBox")),
 };

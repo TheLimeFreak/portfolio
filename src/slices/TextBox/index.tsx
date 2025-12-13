@@ -22,6 +22,7 @@ const TextBox: FC<TextBoxProps> = ({ slice }) => {
     <Bounded
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
+      id={slice.id}
     >
       <div className="mb-16 min-h-fit">
         {title(slice.primary.title, slice.primary.title_enabled)}

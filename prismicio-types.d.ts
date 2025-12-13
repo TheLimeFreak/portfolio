@@ -135,6 +135,7 @@ export type AboutPageDocument<Lang extends string = string> =
   >;
 
 type HomepageDocumentDataSlicesSlice =
+  | LinkTagSlice
   | GridListSlice
   | CallToActionSlice
   | TextBoxSlice
@@ -245,15 +246,15 @@ interface SettingsDocumentData {
   nav_item: prismic.GroupField<Simplify<SettingsDocumentDataNavItemItem>>;
 
   /**
-   * CTA Link field in *Settings*
+   * CTO Link field in *Settings*
    *
    * - **Field Type**: Link
    * - **Placeholder**: *None*
-   * - **API ID Path**: settings.cta_link
+   * - **API ID Path**: settings.cto_link
    * - **Tab**: Main
    * - **Documentation**: https://prismic.io/docs/fields/link
    */
-  cta_link: prismic.LinkField<
+  cto_link: prismic.LinkField<
     string,
     string,
     unknown,
@@ -573,6 +574,51 @@ type HeroSliceVariation = HeroSliceDefault;
 export type HeroSlice = prismic.SharedSlice<"hero", HeroSliceVariation>;
 
 /**
+ * Primary content in *LinkTag → Default → Primary*
+ */
+export interface LinkTagSliceDefaultPrimary {
+  /**
+   * IDs field in *LinkTag → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: link_tag.default.primary.id_string
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  id_string: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for LinkTag Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type LinkTagSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<LinkTagSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *LinkTag*
+ */
+type LinkTagSliceVariation = LinkTagSliceDefault;
+
+/**
+ * LinkTag Shared Slice
+ *
+ * - **API ID**: `link_tag`
+ * - **Description**: LinkTag
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type LinkTagSlice = prismic.SharedSlice<
+  "link_tag",
+  LinkTagSliceVariation
+>;
+
+/**
  * Primary content in *TextBox → Default → Primary*
  */
 export interface TextBoxSliceDefaultPrimary {
@@ -751,6 +797,10 @@ declare module "@prismicio/client" {
       HeroSliceDefaultPrimary,
       HeroSliceVariation,
       HeroSliceDefault,
+      LinkTagSlice,
+      LinkTagSliceDefaultPrimary,
+      LinkTagSliceVariation,
+      LinkTagSliceDefault,
       TextBoxSlice,
       TextBoxSliceDefaultPrimary,
       TextBoxSliceTextBoxWithImagePrimary,

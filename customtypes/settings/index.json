@@ -33,10 +33,10 @@
           }
         }
       },
-      "cta_link": {
+      "cto_link": {
         "type": "Link",
         "config": {
-          "label": "CTA Link",
+          "label": "CTO Link",
           "placeholder": "",
           "select": null,
           "allowTargetBlank": true,

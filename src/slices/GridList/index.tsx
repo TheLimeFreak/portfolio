@@ -63,23 +63,16 @@ const GridList: FC<GridListProps> = ({ slice }) => {
       data-slice-variation={slice.variation}
     >
       <Title2>{"" + slice.primary.title}</Title2>
-      <div className="mb-12 grid grid-cols-2 place-items-center gap-4 sm:grid-cols-4 xl:grid-cols-5">
+      <div className="mb-12 grid grid-cols-2 place-items-center gap-16 sm:grid-cols-4 xl:grid-cols-5">
         {slice.primary.items.map((item, index) => (
-          <IconCard
-            key={index}
-            id={`card-${index}`}
-            content_front={
-              <>
-                <div>
-                  <div className="mb-4 w-auto text-7xl">
-                    {findIcon("" + item.label)}
-                  </div>
-                  <span>{item.label}</span>
-                </div>
-              </>
-            }
-            content_back={<p>Hello</p>}
-          />
+          <div key={index} id={`card-${index}`}>
+            <div className="h-36 w-36">
+              <div className="to-primary/20 flex h-full w-full flex-col items-center justify-center rounded-4xl bg-linear-to-br from-transparent p-3 backdrop-blur-xs">
+                <div className="mb-4 text-6xl">{findIcon("" + item.label)}</div>
+                <span>{item.label}</span>
+              </div>
+            </div>
+          </div>
         ))}
       </div>
     </Bounded>
