@@ -11,6 +11,15 @@
         "fieldset": "Slice Zone",
         "config": {
           "choices": {
+            "link_tag": {
+              "type": "SharedSlice"
+            },
+            "grid_list": {
+              "type": "SharedSlice"
+            },
+            "call_to_action": {
+              "type": "SharedSlice"
+            },
             "text_box": {
               "type": "SharedSlice"
             },

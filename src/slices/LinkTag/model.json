@@ -1,0 +1,26 @@
+{
+  "id": "link_tag",
+  "type": "SharedSlice",
+  "name": "LinkTag",
+  "description": "LinkTag",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Default",
+      "imageUrl": "",
+      "primary": {
+        "id_string": {
+          "type": "Text",
+          "config": {
+            "label": "IDs",
+            "placeholder": ""
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}
